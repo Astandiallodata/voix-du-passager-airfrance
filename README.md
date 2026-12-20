@@ -258,7 +258,7 @@ python -m streamlit run app.py
 
 Accéder à l'application :
 
-http://localhost:8501
+https://voix-du-passager-airfrance.streamlit.app
 
 Le modèle DistilBERT entraîné doit être disponible dans le dossier `models/distilbert/` pour utiliser la configuration locale actuelle.
 
