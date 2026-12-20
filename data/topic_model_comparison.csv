@@ -1,0 +1,3 @@
+Modèle,Nombre de sujets,Avis non classés,Taux non classés (%),Part du sujet dominant (%)
+BERTopic V1,3,92,10.07,70.24
+BERTopic V2,14,162,17.72,16.19
