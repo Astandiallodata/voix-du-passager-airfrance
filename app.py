@@ -719,7 +719,7 @@ elif page == "Analyser un avis":
         local_path = MODELS_DIR / "distilbert"
 
         model_id = (
-            "Astandialldata/distilbert-voix-du-passager"
+            "Astandiallodata/distilbert-voix-du-passager"
         )
 
         # Chargement local si le modèle est disponible
@@ -740,12 +740,18 @@ elif page == "Analyser un avis":
 
         else:
 
+            import os
+
+            token = os.environ.get("HF_TOKEN")
+
             tokenizer = AutoTokenizer.from_pretrained(
-                model_id
+                model_id,
+                token=token
             )
 
             model = AutoModelForSequenceClassification.from_pretrained(
-                model_id
+                model_id,
+                token=token
             )
 
         model.eval()
