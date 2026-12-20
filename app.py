@@ -710,20 +710,43 @@ elif page == "Analyser un avis":
     # Chargement du modèle DistilBERT
     @st.cache_resource
     def load_model():
+
         from transformers import (
             AutoTokenizer,
             AutoModelForSequenceClassification
         )
 
-        path = MODELS_DIR / "distilbert"
+        local_path = MODELS_DIR / "distilbert"
 
-        tokenizer = AutoTokenizer.from_pretrained(
-            path, local_files_only=True
+        model_id = (
+            "Astandialldata/distilbert-voix-du-passager"
         )
 
-        model = AutoModelForSequenceClassification.from_pretrained(
-            path, local_files_only=True
-        )
+        # Chargement local si le modèle est disponible
+
+        if (local_path / "model.safetensors").exists():
+
+            tokenizer = AutoTokenizer.from_pretrained(
+                local_path,
+                local_files_only=True
+            )
+
+            model = AutoModelForSequenceClassification.from_pretrained(
+                local_path,
+                local_files_only=True
+            )
+
+        # Téléchargement depuis Hugging Face
+
+        else:
+
+            tokenizer = AutoTokenizer.from_pretrained(
+                model_id
+            )
+
+            model = AutoModelForSequenceClassification.from_pretrained(
+                model_id
+            )
 
         model.eval()
 
